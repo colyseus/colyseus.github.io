@@ -1,0 +1,5 @@
+# Demos live on their own repos' GitHub Pages. 302 so a later switch to proxying isn't stuck in browser caches.
+/realtime-tanks-demo https://colyseus.github.io/realtime-tanks-demo/ 302
+/realtime-tanks-demo/* https://colyseus.github.io/realtime-tanks-demo/:splat 302
+/defold-platformer-game https://colyseus.github.io/defold-platformer-game/ 302
+/defold-platformer-game/* https://colyseus.github.io/defold-platformer-game/:splat 302

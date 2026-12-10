@@ -53,6 +53,15 @@ jobs:
         with:
           path: "./dist/"
 
+      # Production on Cloudflare Pages, alongside GitHub Pages until DNS points here
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ./dist --project-name=colyseus-io --branch=master
+
       # PR preview via Cloudflare Pages
       # Requires CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets
       # Create the project once: npx wrangler pages project create colyseus-preview
