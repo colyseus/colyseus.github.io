@@ -1,0 +1,10 @@
+# Read by Cloudflare Pages; GitHub Pages ignores it and caches everything for 10 minutes.
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/images/*
+  Cache-Control: public, max-age=86400
